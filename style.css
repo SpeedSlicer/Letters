@@ -13,9 +13,9 @@ body {
 }
 .table {
     display: flex;
+    min-height: 90vh;
     align-items: center;
     justify-content: center;
-    min-height: 90vh;
     min-width: 90vw;
     background: radial-gradient(circle, #523624, #3d2618);
     box-shadow:
@@ -29,14 +29,14 @@ body {
 
 .letter {
     height: 12vh;
-    width: 25vh;
+    width: 26vh;
     transform-style: preserve-3d;
     transition: all 0.5s;
-    transform: rotate(random(-10deg, 10deg));
+    transform: rotate(var(--rotation)) translateY(var(--y-pos)) translateX(var(--x-pos));
     box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.12),
-    0 2px 0 #2e1a10,
-    0 5px 10px rgba(0,0,0,0.75);
+        inset 0 1px 1px rgba(255, 255, 255, 0.12),
+        0 2px 0 #2e1a10,
+        0 5px 10px rgba(0,0,0,0.75);
     position: relative;
     background: #f5ebd6;
 }
@@ -52,12 +52,29 @@ body {
 .letter::after {
     content: "";
     position: absolute;
-    top: 15;
-    left: 40%;
-    width: 20%;
-    height: 35%;
-    background: red
+    top: 0%;
+    left: 0%;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(red, darkred);
+    clip-path: circle(10%);
 }
 .letter:hover {
-    transform: translateY(-2vh) rotate(3deg);
+    transform: rotate(var(--rotation)) translateY(var(--y-pos)) translateX(var(--x-pos));
+    z-index: 66;
+    outline: 0.2em white solid
+}
+.letter[chosen] {
+    transform: rotate(0) translate(0,0);
+    height: 24vh;
+    width: 52vh;
+    z-index: 99;
+    outline: 0.2em white solid
+}
+.start-menu {
+    height: 100%;
+    width: 100%;
+    background-image: linear-gradient(180deg, white, #dddddd 40%, #cccccc);
+    z-index: 99;
+    padding: 100vh 100vw;
 }
