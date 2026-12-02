@@ -3,6 +3,7 @@ body {
     font-family: 'Inter', sans-serif;
     overflow: hidden;
 }
+
 .container {
     display: flex;
     justify-content: center;
@@ -11,11 +12,12 @@ body {
     perspective: 2000px;
     background-color: rgba(44, 41, 41, 0.85);
 }
+
 .table {
     display: flex;
     min-height: 90vh;
     align-items: center;
-    justify-content: center;
+    justify-content: space-evenly;
     min-width: 90vw;
     background: radial-gradient(circle, #523624, #3d2618);
     box-shadow:
@@ -28,6 +30,10 @@ body {
 }
 
 .letter {
+    display: flex;
+    pointer-events: all;
+    align-items: center;
+    justify-content: center;
     height: 12vh;
     width: 26vh;
     transform-style: preserve-3d;
@@ -37,9 +43,9 @@ body {
         inset 0 1px 1px rgba(255, 255, 255, 0.12),
         0 2px 0 #2e1a10,
         0 5px 10px rgba(0,0,0,0.75);
-    position: relative;
     background: #f5ebd6;
 }
+
 .letter::before {
     content: "";
     position: absolute;
@@ -49,32 +55,77 @@ body {
     height: 60%;
     background: #e6d5b8;
 }
-.letter::after {
-    content: "";
-    position: absolute;
+
+.letter .stamp {
     top: 0%;
     left: 0%;
-    width: 100%;
-    height: 100%;
-    background: radial-gradient(red, darkred);
-    clip-path: circle(10%);
+    width: 4vh;
+    aspect-ratio: 1;
+    z-index: 1;
+    background: red;
+    transition: all 0.1s;
+    border-radius: 1vh;
+    outline: 0vh white solid;
 }
+
+
 .letter:hover {
-    transform: rotate(var(--rotation)) translateY(var(--y-pos)) translateX(var(--x-pos));
+    transform: rotate(2deg) translateY(var(--y-pos)) translateX(var(--x-pos));
     z-index: 66;
     outline: 0.2em white solid
 }
+
+.letter:hover .stamp {
+    z-index: 67;
+}
+
+/* Chosen State */
+
 .letter[chosen] {
+    position: relative;
     transform: rotate(0) translate(0,0);
     height: 24vh;
     width: 52vh;
     z-index: 99;
     outline: 0.2em white solid
 }
-.start-menu {
-    height: 100%;
+
+.letter[chosen] .stamp {
+    width: 8vh;
+}
+.letter[chosen] .stamp:hover {
+    outline: white 0.5vh solid;
+}
+
+.table {
+    pointer-events: none;
+}
+
+.table:has(.letter[chosen]) {
+    pointer-events: all;
+    transition: 0.5s;
+    outline: white 0 solid;
+}
+
+.table:has(.letter[chosen]):not(:has(.letter:hover)):hover {
+    pointer-events: all;
+    outline: white 0.2em solid;
+}
+
+.cover {
+    display: none;
+    position: absolute;
     width: 100%;
-    background-image: linear-gradient(180deg, white, #dddddd 40%, #cccccc);
-    z-index: 99;
-    padding: 100vh 100vw;
+    height: 100%;
+    top: 0;
+    right: 0;
+    left: 0;
+    bottom: 0;
+    background-color: rgba(0,0,0,0);
+    z-index: 999;
+}
+
+.cover[enabled] {
+    display: block;
+    background-color: rgba(0,0,0,255);
 }
