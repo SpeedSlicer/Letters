@@ -9,12 +9,13 @@ body {
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    perspective: 2000px;
+    perspective: 1000px;
     background-color: rgba(44, 41, 41, 0.85);
 }
 
 .table {
     display: flex;
+    position: relative;
     min-height: 90vh;
     align-items: center;
     justify-content: space-evenly;
@@ -30,22 +31,33 @@ body {
 }
 
 .letter {
+    position: absolute;
     display: flex;
     pointer-events: all;
     align-items: center;
     justify-content: center;
     height: 12vh;
-    width: 26vh;
+    aspect-ratio: 26/12;
     transform-style: preserve-3d;
     transition: all 0.5s;
-    transform: rotate(var(--rotation)) translateY(var(--y-pos)) translateX(var(--x-pos));
+    top: var(--y-pos);
+    left: var(--x-pos);
+    transform: rotate(var(--rotation));
     box-shadow:
         inset 0 1px 1px rgba(255, 255, 255, 0.12),
         0 2px 0 #2e1a10,
         0 5px 10px rgba(0,0,0,0.75);
     background: #f5ebd6;
 }
-
+.letter[important] {
+    background: #ffbf0e;
+}
+.letter[important]::before {
+    background: #ffa50a;
+}
+.letter[important] .stamp {
+    background: rgb(255, 106, 0);
+}
 .letter::before {
     content: "";
     position: absolute;
@@ -59,7 +71,7 @@ body {
 .letter .stamp {
     top: 0%;
     left: 0%;
-    width: 4vh;
+    width: 5vh;
     aspect-ratio: 1;
     z-index: 1;
     background: red;
@@ -70,35 +82,52 @@ body {
 
 
 .letter:hover {
-    transform: rotate(2deg) translateY(var(--y-pos)) translateX(var(--x-pos));
     z-index: 66;
     outline: 0.2em white solid
 }
 
 .letter:hover .stamp {
+    pointer-events: none;
     z-index: 67;
 }
 
 /* Chosen State */
 
 .letter[chosen] {
-    position: relative;
-    transform: rotate(0) translate(0,0);
+    transform: rotate(0);
     height: 24vh;
     width: 52vh;
     z-index: 99;
+    top: 38vh;
+    left: 20vw;
     outline: 0.2em white solid
-}
-
-.letter[chosen] .stamp {
-    width: 8vh;
-}
-.letter[chosen] .stamp:hover {
-    outline: white 0.5vh solid;
 }
 
 .table {
     pointer-events: none;
+}
+
+.letter[chosen] .stamp {
+    pointer-events: all;
+    width: 10vh;
+    animation-name: alert-clickable;
+    animation-duration: 1s;
+    animation-direction: alternate;
+    outline: yellow 0.5em dashed;
+    animation-iteration-count: infinite;
+}
+
+.letter[chosen] .stamp:hover {
+    outline: white 0.5em solid;
+}
+
+@keyframes alert-clickable {
+    0% {
+        outline-offset: -0.5vh;
+    }
+    100% {
+        outline-offset: 0.5vh;
+    }
 }
 
 .table:has(.letter[chosen]) {
@@ -106,7 +135,13 @@ body {
     transition: 0.5s;
     outline: white 0 solid;
 }
-
+.table:has(.letter[chosen]) {
+    animation-name: alert-clickable;
+    animation-duration: 1s;
+    animation-direction: alternate;
+    outline: red 0.1em dashed;
+    animation-iteration-count: infinite;
+}
 .table:has(.letter[chosen]):not(:has(.letter:hover)):hover {
     pointer-events: all;
     outline: white 0.2em solid;
@@ -128,4 +163,60 @@ body {
 .cover[enabled] {
     display: block;
     background-color: rgba(0,0,0,255);
+}
+
+.letter-container {
+    position: absolute;
+    top: 0;
+    left: 10vw;
+    bottom: 0;
+    right: 10vw;
+    overflow-y: auto;
+    padding-top: 30vh;
+    transition: all 1s;
+    opacity: 100%;
+    background-color: rgba(0, 0, 0, 0.25);
+}
+
+.letter-container[closed] {
+    opacity: 0%;
+    pointer-events: none;
+}
+
+.letter-content {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    padding-top: 5vh;
+    background-color: #ffffee;
+    box-sizing: border-box;
+    z-index: 112;
+    padding-left: 2vw;
+    padding-right: 2vw;
+    border: solid 0.2em;
+}
+.letter-overlay {
+    position: fixed;
+    bottom: 0;
+    top: 80vh;
+    left: 5vw;
+    right: 5vw;
+    background-color: #e6d5b8;
+    display: flex;
+    align-items: top;
+    justify-content: center;
+    z-index: 111;
+}
+.letter-overlay-stamp {
+    position: fixed;
+    top: 70vh;
+    left: 40vw;
+    width: 20vw;
+    border-radius: 20px;
+    aspect-ratio: 1;
+    background-color: red;
+    z-index: 110;
+}
+img {
+    max-width: 20vw;
 }
