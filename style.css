@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Playwrite+AU+SA:wght@100..400&display=swap');
 body {
     margin: 0;
     font-family: 'Inter', sans-serif;
@@ -148,7 +149,9 @@ body {
 }
 
 .cover {
-    display: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     position: absolute;
     width: 100%;
     height: 100%;
@@ -156,14 +159,74 @@ body {
     right: 0;
     left: 0;
     bottom: 0;
-    background-color: rgba(0,0,0,0);
+    background-color: rgba(246, 143, 0, 0);
     z-index: 999;
+    transition: all 1s;
+    pointer-events: none;
+}
+
+.cover * {
+    display: none;
 }
 
 .cover[enabled] {
-    display: block;
-    background-color: rgba(0,0,0,255);
+    display: flex;
+    flex-flow: column;
+    background-color: rgb(124, 61, 3);
+    pointer-events: all;
 }
+.cover[enabled] h1 {
+  font-family: "Playwrite AU SA", cursive;
+  font-optical-sizing: auto;
+  font-weight: 5;
+  font-style: normal;
+  background-color: #ffda05;
+  border-radius: 10px;
+}
+
+.cover[enabled] h5 {
+  font-family: "Playwrite AU SA", cursive;
+  font-optical-sizing: auto;
+  font-style: normal;
+}
+/* CSS */
+.cover[enabled] button {
+  background-color: #222;
+  border-radius: 4px;
+  border-style: none;
+  box-sizing: border-box;
+  color: #fff;
+  cursor: pointer;
+  display: inline-block;
+  font-family: "Farfetch Basis","Helvetica Neue",Arial,sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+  margin: 0;
+  max-width: none;
+  min-height: 44px;
+  min-width: 10px;
+  outline: none;
+  overflow: hidden;
+  padding: 9px 20px 8px;
+  position: relative;
+  text-align: center;
+  text-transform: none;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  width: 100%;
+}
+
+.cover[enabled] button:hover,
+.cover[enabled] button:focus {
+  opacity: .75;
+}
+
+.cover[enabled] * {
+    display:block;
+}
+
 
 .letter-container {
     position: absolute;
@@ -219,4 +282,9 @@ body {
 }
 img {
     max-width: 20vw;
+}
+.letter-substance {
+    display: flex;
+    align-items: center;
+    flex-flow: column;
 }

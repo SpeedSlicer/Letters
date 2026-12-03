@@ -5,6 +5,7 @@ var letters = document.querySelectorAll(".letter");
 var currentlySelectedLetter = "";
 var table = document.getElementById("table");
 var writing = document.getElementById("letter-container");
+var cover = document.getElementById("cover");
 
 letters.forEach(x => {
     x.style.setProperty("--x-pos", `${Math.round(Math.random() * (spread - 0))}%`);
@@ -70,4 +71,8 @@ async function loadLetterContents(letter) {
     letterTitle.innerHTML = letterJSONConfig.title;
     letterSubtitle.innerHTML = letterJSONConfig.subtitle;
     letterSubstance.innerHTML = letterJSONConfig.content;
+}
+
+function start() {
+    cover.removeAttribute("enabled");
 }
