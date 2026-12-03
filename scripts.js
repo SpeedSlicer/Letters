@@ -1,6 +1,6 @@
 var spread = 70;
 var maxRot = 70;
-
+var currentZIndex = 69;
 var letters = document.querySelectorAll(".letter");
 var currentlySelectedLetter = "";
 var table = document.getElementById("table");
@@ -28,6 +28,14 @@ table.addEventListener("click", x => {
 });
 
 function deselectLetters() {
+    if (currentlySelectedLetter != "") {
+        var oldLetter = document.getElementById(currentlySelectedLetter);
+        oldLetter.style.setProperty("--x-pos", `${Math.round(Math.random() * (spread - 0))}%`);
+        oldLetter.style.setProperty("--y-pos", `${Math.round(Math.random() * (spread - 0))}%`);
+        oldLetter.style.setProperty("--rotation", `${Math.round(Math.random() * (maxRot - (-1 * maxRot)) - maxRot)}deg`)
+        currentZIndex++;
+        oldLetter.style.zIndex = currentZIndex;
+    }
     currentlySelectedLetter = "";
     letters.forEach(x => { x.removeAttribute("chosen") });
 }
@@ -35,6 +43,7 @@ function deselectLetters() {
 function selectLetter(letter, letterElement) {
     deselectLetters();
     letterElement.setAttribute("chosen", "chosen");
+    letterElement.style.zIndex = currentZIndex + 1;
     currentlySelectedLetter = letter;
 }
 
