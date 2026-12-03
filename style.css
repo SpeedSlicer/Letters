@@ -181,7 +181,7 @@ body {
 .cover[enabled] {
     display: flex;
     flex-flow: column;
-    background-color: rgb(124, 61, 3);
+    background-color: rgb(104, 65, 31);
     pointer-events: all;
 }
 .cover[enabled] h1 {
@@ -197,6 +197,7 @@ body {
   font-family: "Playwrite AU SA", cursive;
   font-optical-sizing: auto;
   font-style: normal;
+  color: cadetblue;
 }
 /* CSS */
 .cover[enabled] button {
