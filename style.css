@@ -59,6 +59,15 @@ body {
 .letter[important] .stamp {
     background: rgb(255, 106, 0);
 }
+.letter[spotify] {
+    background: #191414;
+}
+.letter[spotify]::before {
+    background: #282828;
+}
+.letter[spotify] .stamp {
+    background: #1DB954;
+}
 .letter::before {
     content: "";
     position: absolute;
@@ -216,6 +225,7 @@ body {
   -webkit-user-select: none;
   touch-action: manipulation;
   width: 100%;
+  transition: 0.2s;
 }
 
 .cover[enabled] button:hover,
