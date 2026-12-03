@@ -47,6 +47,10 @@ function selectLetter(letter, letterElement) {
     letterElement.style.zIndex = currentZIndex + 1;
     currentlySelectedLetter = letter;
 }
+var letterTitle = document.getElementById("letter-title");
+var letterSubtitle = document.getElementById("letter-subtitle");
+var letterSubstance = document.getElementById("letter-substance");
+
 
 function openLetter(letter) {
     if (letter == currentlySelectedLetter) {
@@ -57,10 +61,10 @@ function openLetter(letter) {
 
 function closeLetters() {
     writing.setAttribute("closed", "closed");
+    letterTitle.innerHTML="Loading...";
+    letterSubtitle.innerHTML="If you see this for more than a couple of seconds, something has went wrong!"
+    letterSubstance.innerHTML="Loading...";
 }
-var letterTitle = document.getElementById("letter-title");
-var letterSubtitle = document.getElementById("letter-subtitle");
-var letterSubstance = document.getElementById("letter-substance");
 
 async function loadLetterContents(letter) {
     const requestURL = `letters/${letter}.json`;
